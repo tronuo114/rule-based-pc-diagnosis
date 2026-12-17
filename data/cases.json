@@ -1,0 +1,37 @@
+[
+  {
+    "id": "C1",
+    "name": "无法开机（机箱电源故障）",
+    "initial_facts": ["按下电源键无反应", "电源指示灯不亮", "市电插座有电"],
+    "expected_rules": ["R01", "R02"],
+    "expected_diagnosis": ["机箱电源故障"]
+  },
+  {
+    "id": "C2",
+    "name": "无法开机（外部供电中断）",
+    "initial_facts": ["按下电源键无反应", "电源指示灯不亮", "市电插座无电"],
+    "expected_rules": ["R01", "R03"],
+    "expected_diagnosis": ["外部供电中断"]
+  },
+  {
+    "id": "C3",
+    "name": "运行卡顿（内存资源不足）",
+    "initial_facts": ["开机启动项过多", "CPU占用持续偏高", "内存占用率持续高于90%"],
+    "expected_rules": ["R05", "R06"],
+    "expected_diagnosis": ["内存资源不足"]
+  },
+  {
+    "id": "C4",
+    "name": "运行卡顿（磁盘性能瓶颈）",
+    "initial_facts": ["磁盘可用空间低于10%", "磁盘读写长期繁忙"],
+    "expected_rules": ["R07"],
+    "expected_diagnosis": ["磁盘性能瓶颈"]
+  },
+  {
+    "id": "C5",
+    "name": "网络连接异常（IP地址配置故障）",
+    "initial_facts": ["网络图标显示未连接", "同一Wi-Fi下其他设备联网正常", "自动获取IP失败"],
+    "expected_rules": ["R09", "R10"],
+    "expected_diagnosis": ["IP地址配置故障"]
+  }
+]
